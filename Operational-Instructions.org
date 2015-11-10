@@ -11,4 +11,21 @@ General Operation
 6. Ignore labels can be supplied to prevent the plugin from counting or operating on builds so labeled.
 
 Example Use Case:
-1. Setup a Label Expiration plugin on a deployment task list for the dev environment
+1. Setup a Label Expiration plugin on a deployment task list for the "dev" environment.
+ * Set the "Grouping Label" to "dev"
+ * Set the "Expire Label" to "lock"
+ * Set the "Number of Labeled Builds to Retain" to "6"
+ * Set the "Labels to Ignore" to "prod,qa"
+2. Setup a Label Expiration plugin on a deployment task list for the "qa" environment.
+ * Set the "Grouping Label" to "qa"
+ * Set the "Expire Label" to "lock"
+ * Set the "Number of Labeled Builds to Retain" to "4"
+ * Set the "Labels to Ignore" to "prod"
+3. Setup a Label Expiration plugin on a deployment task list for the "prod" environment.
+ * Set the "Grouping Label" to "prod"
+ * Set the "Expire Label" to "lock"
+ * Set the "Number of Labeled Builds to Retain" to "2"
+ * Set the "Labels to Ignore" to ""
+4. Setup the build expiration process to ignore builds with a "lock" label.
+
+This will now ensure that your last 6 builds deployed to dev, last 4 builds deployed to qa, and last 2 builds deployed to prod are retained.
